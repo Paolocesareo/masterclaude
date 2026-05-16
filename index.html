@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MasterClaude — Per uno studio a trazione AI · Amministratore Crescente</title>
+<meta name="description" content="La MasterClaude di Amministratore Crescente. Plugin AI sui 4 reparti del tuo studio: Marketing, Vendita, Assistenza Condomini, Amministrazione. Tre livelli. On demand.">
+
+<meta property="og:title" content="MasterClaude — Per uno studio a trazione AI">
+<meta property="og:description" content="Plugin AI sui 4 reparti del tuo studio. Tre livelli, on demand. Promo lancio attiva: €1.000 di sconto.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0E1538;
+  --navy-deep: #070B26;
+  --navy-soft: #1A2B5E;
+  --gold: #D4A017;
+  --gold-soft: #E8B83B;
+  --cream: #FDFBF7;
+  --cream-dark: #F5F0E6;
+  --cream-darker: #ECE4D2;
+  --ink: #0E1538;
+  --ink-soft: #4A5378;
+  --line: rgba(14, 21, 56, 0.12);
+  --line-light: rgba(14, 21, 56, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+.container-narrow { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+/* PROMO STRIP */
+.promo-strip {
+  background: var(--navy-deep);
+  color: var(--cream);
+  text-align: center;
+  padding: 11px 20px;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.25);
+}
+.promo-strip strong { color: var(--gold); font-weight: 700; }
+.promo-strip .sep { opacity: 0.4; margin: 0 12px; }
+
+/* NAV */
+nav {
+  padding: 22px 0;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line-light);
+}
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+.brand {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--navy);
+  font-variation-settings: "SOFT" 30;
+}
+.brand .accent {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+}
+.nav-cta {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  padding: 9px 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: 100px;
+  transition: all 0.2s ease;
+}
+.nav-cta:hover { background: var(--navy); color: var(--cream); }
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 110px 0 130px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -300px; left: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(100, 120, 255, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero .container { position: relative; z-index: 2; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  padding: 6px 14px;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 100px;
+}
+.eyebrow .pulse {
+  width: 7px; height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+h1.headline {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(46px, 7vw, 88px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  max-width: 980px;
+  font-variation-settings: "SOFT" 40, "opsz" 144;
+}
+h1.headline em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+  font-variation-settings: "SOFT" 70, "WONK" 1, "opsz" 144;
+}
+.hero-sub {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: rgba(253, 251, 247, 0.78);
+  max-width: 720px;
+  margin-bottom: 48px;
+  font-weight: 400;
+}
+.hero-sub strong { color: var(--cream); font-weight: 600; }
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-weight: 700;
+  font-size: 15.5px;
+  padding: 18px 32px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  cursor: pointer;
+}
+.cta-primary:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(212, 160, 23, 0.35);
+}
+.cta-primary .arrow { transition: transform 0.25s ease; }
+.cta-primary:hover .arrow { transform: translateX(4px); }
+.cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 16px 24px;
+  border: 1px solid rgba(253, 251, 247, 0.25);
+  border-radius: 100px;
+  transition: all 0.2s ease;
+}
+.cta-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* SOCIAL PROOF BAR */
+.social-proof-bar {
+  background: var(--cream-darker);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-light);
+}
+.spb-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.spb-num {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--gold);
+  line-height: 1;
+  font-variation-settings: "SOFT" 60;
+}
+.spb-text { font-size: 15px; color: var(--ink-soft); }
+.spb-text strong { color: var(--navy); font-weight: 700; }
+
+/* SECTION BASE */
+section { padding: 110px 0; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: "";
+  width: 28px; height: 1px;
+  background: var(--ink-soft);
+}
+h2.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin-bottom: 32px;
+  max-width: 800px;
+  font-variation-settings: "SOFT" 30, "opsz" 144;
+}
+h2.section-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+  font-variation-settings: "SOFT" 70, "WONK" 1;
+}
+.section-intro {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 700px;
+  margin-bottom: 64px;
+}
+
+/* ORIGINE */
+.origine-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.origine-text p {
+  font-size: 18px;
+  line-height: 1.65;
+  margin-bottom: 22px;
+  color: var(--ink);
+}
+.origine-text p strong { color: var(--navy); font-weight: 700; }
+.origine-card {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 44px 40px;
+  border-radius: 4px;
+  position: sticky;
+  top: 100px;
+}
+.origine-card .year {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.origine-card h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.origine-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(253, 251, 247, 0.75);
+}
+.origine-card .divider {
+  width: 40px; height: 1px;
+  background: var(--gold);
+  margin: 28px 0;
+}
+.origine-card .stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(253, 251, 247, 0.55);
+}
+
+/* I 4 REPARTI */
+.reparti { background: var(--cream-dark); }
+.reparti-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.rep-card {
+  background: var(--cream);
+  padding: 36px 28px;
+  border: 1px solid var(--line-light);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.rep-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(14, 21, 56, 0.08);
+}
+.rep-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.rep-card:hover::before { transform: scaleX(1); }
+.rep-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.rep-card h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  color: var(--navy);
+}
+.rep-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* COME FUNZIONA */
+.funzionamento { background: var(--cream); }
+.funz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 56px;
+}
+.funz-step {
+  border-top: 2px solid var(--gold);
+  padding-top: 28px;
+}
+.funz-step .step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.funz-step h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  color: var(--navy);
+}
+.funz-step p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* TESTIMONIAL */
+.testi { background: var(--navy); color: var(--cream); }
+.testi h2.section-title { color: var(--cream); }
+.testi h2.section-title em { color: var(--gold); }
+.testi .section-label { color: rgba(253, 251, 247, 0.5); }
+.testi .section-label::before { background: rgba(253, 251, 247, 0.4); }
+.testi .section-intro { color: rgba(253, 251, 247, 0.7); }
+.testi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 56px;
+}
+.testi-card {
+  background: rgba(253, 251, 247, 0.04);
+  border: 1px solid rgba(253, 251, 247, 0.1);
+  padding: 40px 36px;
+  border-radius: 4px;
+  position: relative;
+}
+.testi-card .quote-mark {
+  font-family: 'Fraunces', serif;
+  font-size: 80px;
+  line-height: 1;
+  color: var(--gold);
+  position: absolute;
+  top: 20px; right: 28px;
+  opacity: 0.35;
+  font-style: italic;
+}
+.testi-card blockquote {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--cream);
+  margin-bottom: 28px;
+  font-variation-settings: "SOFT" 60;
+}
+.testi-card .who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(253, 251, 247, 0.12);
+}
+.testi-card .who-name { font-weight: 700; font-size: 15px; color: var(--cream); }
+.testi-card .who-context {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+/* PRICING */
+.pricing { background: var(--cream); }
+.pricing-promo-bar {
+  background: var(--cream-darker);
+  border: 1px solid var(--gold);
+  border-left: 4px solid var(--gold);
+  padding: 22px 28px;
+  border-radius: 4px;
+  margin-bottom: 56px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.ppb-icon {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 40px;
+  color: var(--gold);
+  line-height: 1;
+}
+.ppb-text {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  min-width: 280px;
+}
+.ppb-text strong { color: var(--navy); font-weight: 700; }
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.price-card {
+  padding: 40px 32px;
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.price-card.level-1 {
+  background: var(--cream-dark);
+  border: 1px solid var(--line);
+  color: var(--navy);
+}
+.price-card.level-2 {
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  color: var(--navy);
+  box-shadow: 0 20px 50px rgba(14, 21, 56, 0.08);
+}
+.price-card.level-3 {
+  background: var(--navy);
+  border: 2px solid var(--navy);
+  color: var(--cream);
+}
+.price-tag {
+  position: absolute;
+  top: -14px; left: 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+.price-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.65;
+}
+.price-card h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 24px;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.price-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  margin-bottom: 28px;
+  opacity: 0.65;
+}
+.price-amounts {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid;
+}
+.price-card.level-1 .price-amounts { border-bottom-color: var(--line); }
+.price-card.level-2 .price-amounts { border-bottom-color: var(--line); }
+.price-card.level-3 .price-amounts { border-bottom-color: rgba(253, 251, 247, 0.15); }
+.price-promo {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.price-amount {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+}
+.price-card.level-2 .price-amount { color: var(--gold); }
+.price-card.level-3 .price-amount { color: var(--gold); }
+.price-amount .currency {
+  font-size: 26px;
+  vertical-align: super;
+  margin-right: 2px;
+}
+.price-iva {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.55;
+}
+.price-original { font-size: 14px; }
+.price-original .strike { text-decoration: line-through; margin-right: 12px; opacity: 0.55; }
+.price-saving {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--gold);
+  color: var(--navy-deep);
+  padding: 5px 11px;
+  border-radius: 100px;
+}
+.price-plan { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+.price-plan-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.55;
+  margin-bottom: 28px;
+}
+.price-features {
+  list-style: none;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+.price-features li {
+  padding: 9px 0;
+  font-size: 14.5px;
+  padding-left: 24px;
+  position: relative;
+  line-height: 1.45;
+}
+.price-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--gold);
+}
+.price-features li.highlight { font-weight: 600; }
+.price-cta {
+  display: block;
+  text-align: center;
+  padding: 16px 20px;
+  border-radius: 100px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+.price-card.level-1 .price-cta { background: var(--navy); color: var(--cream); }
+.price-card.level-1 .price-cta:hover { background: var(--navy-deep); transform: translateY(-2px); }
+.price-card.level-2 .price-cta { background: var(--gold); color: var(--navy-deep); }
+.price-card.level-2 .price-cta:hover { background: var(--gold-soft); transform: translateY(-2px); }
+.price-card.level-3 .price-cta { background: var(--gold); color: var(--navy-deep); }
+.price-card.level-3 .price-cta:hover { background: var(--gold-soft); transform: translateY(-2px); }
+.price-card .price-acconto {
+  text-align: center;
+  margin-top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.55;
+  letter-spacing: 0.04em;
+}
+
+/* GARANZIA */
+.garanzia-block {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 48px 56px;
+  border-radius: 6px;
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.garanzia-icon {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 76px;
+  color: var(--gold);
+  line-height: 1;
+}
+.garanzia-text h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: var(--cream);
+}
+.garanzia-text p {
+  font-size: 16px;
+  color: rgba(253, 251, 247, 0.75);
+  line-height: 1.5;
+}
+
+/* FAQ */
+.faq { background: var(--cream-dark); }
+.faq-list { margin-top: 48px; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 28px 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.faq-q:hover { color: var(--gold); }
+.faq-toggle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s ease;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.faq-item.open .faq-a {
+  max-height: 600px;
+  padding: 0 0 32px 0;
+}
+
+/* FINAL CTA */
+.final-cta {
+  background: var(--navy-deep);
+  color: var(--cream);
+  text-align: center;
+  padding: 130px 0;
+  position: relative;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.final-cta .container-narrow { position: relative; z-index: 2; }
+.final-cta h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+  font-variation-settings: "SOFT" 40, "opsz" 144;
+}
+.final-cta h2 em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 70, "WONK" 1;
+}
+.final-cta .sub {
+  font-size: 19px;
+  color: rgba(253, 251, 247, 0.7);
+  max-width: 640px;
+  margin: 0 auto 48px;
+  line-height: 1.55;
+}
+.final-cta .cta-primary { font-size: 16.5px; padding: 20px 36px; }
+
+/* FOOTER */
+footer {
+  background: var(--navy-deep);
+  color: rgba(253, 251, 247, 0.5);
+  padding: 40px 0;
+  border-top: 1px solid rgba(253, 251, 247, 0.08);
+  text-align: center;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+}
+footer a { color: var(--gold); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .price-grid { grid-template-columns: 1fr; gap: 36px; }
+  .reparti-grid { grid-template-columns: repeat(2, 1fr); }
+  .funz-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .promo-strip { font-size: 12px; padding: 9px 16px; }
+  .promo-strip .sep { display: none; }
+  section { padding: 70px 0; }
+  .hero { padding: 70px 0 90px; }
+  .origine-grid, .testi-grid { grid-template-columns: 1fr; gap: 32px; }
+  .origine-card { position: static; }
+  .container, .container-narrow { padding: 0 22px; }
+  .spb-content { flex-direction: column; gap: 10px; }
+  .spb-num { font-size: 32px; }
+  .garanzia-block {
+    grid-template-columns: 1fr;
+    padding: 36px 28px;
+    gap: 20px;
+    text-align: center;
+  }
+}
+@media (max-width: 500px) {
+  .reparti-grid { grid-template-columns: 1fr; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+
+<body>
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+  <strong>Promo lancio attiva</strong><span class="sep">·</span>Risparmi <strong>€1.000</strong> su ogni livello della MasterClaude
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="brand">Amministratore Crescente <span class="accent">/ MasterClaude</span></div>
+    <a href="#prezzi" class="nav-cta">Iscriviti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow"><span class="pulse"></span>MasterClaude · Edizione 2026</div>
+
+    <h1 class="headline">Per uno studio <em>a&nbsp;trazione&nbsp;AI.</em></h1>
+
+    <p class="hero-sub">
+      La <strong>MasterClaude</strong> è il metodo Amministratore Crescente — quello che insegno dal 2019 — più i <strong>plugin AI per i 4 reparti del tuo studio</strong>: Marketing, Vendita, Assistenza Condomini, Amministrazione. Tre livelli. On demand. Promo lancio attiva.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#prezzi" class="cta-primary">
+        Scopri i 3 livelli
+        <span class="arrow">→</span>
+      </a>
+      <a href="#funziona" class="cta-ghost">Come funziona</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof-bar">
+  <div class="container">
+    <div class="spb-content">
+      <span class="spb-num">26</span>
+      <span class="spb-text">amministratori hanno già completato il <strong>corso test di aprile.</strong> Il metodo è validato — adesso è aperto al pubblico.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ORIGINE -->
+<section class="origine">
+  <div class="container">
+    <div class="origine-grid">
+      <div class="origine-text">
+        <div class="section-label">L'origine</div>
+        <h2 class="section-title">Perché esiste la <em>MasterClaude.</em></h2>
+
+        <p>Nel <strong>2019</strong> ho lanciato la Masterclass di Amministratore Crescente. Quattro pilastri: Mindset, Produttività, Marketing, Vendita. È stata fatta da centinaia di amministratori in tutta Italia, e ha cambiato la routine dei loro studi.</p>
+
+        <p>Dal <strong>2024</strong> sto costruendo un ecosistema AI sopra il mio studio. Claude, Cowork, agenti automatici. Lavori che prima costavano <strong>tre giorni di lavoro ora costano dieci minuti</strong>.</p>
+
+        <p>La MasterClaude è la fusione dei due. Lo stesso metodo che ha funzionato per sette anni. Gli strumenti del 2026. Plugin AI costruiti e calibrati sui quattro reparti veri del tuo studio.</p>
+
+        <p style="margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); font-style: italic; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 19px;">«Non sto vendendo un corso di AI. Sto trasferendo il modo in cui sto lavorando io, oggi, nel mio studio.»</p>
+      </div>
+
+      <aside class="origine-card">
+        <div class="year">Dal 2019</div>
+        <h3>Lo stesso metodo. Strumenti nuovi.</h3>
+        <p>Il framework dei quattro pilastri rimane intatto. Cambia il livello di leva che l'AI aggiunge a ogni singolo task: marketing, vendita, assistenza, amministrazione.</p>
+        <div class="divider"></div>
+        <div class="stat">7 anni · Centinaia di studi · 26 in test</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- I 4 REPARTI -->
+<section class="reparti">
+  <div class="container">
+    <div class="section-label">Su cosa costruisci i plugin</div>
+    <h2 class="section-title">I quattro reparti del tuo studio. <em>Uno per uno.</em></h2>
+    <p class="section-intro">Ogni plugin che costruiamo è ancorato a un reparto reale. Niente AI astratta. Strumenti che fanno girare i processi che hai già.</p>
+
+    <div class="reparti-grid">
+      <div class="rep-card">
+        <div class="rep-num">REPARTO 01</div>
+        <h4>Marketing</h4>
+        <p>Trovi i clienti giusti. Plugin per content, lead, posizionamento e pubblicazione automatica.</p>
+      </div>
+      <div class="rep-card">
+        <div class="rep-num">REPARTO 02</div>
+        <h4>Vendita</h4>
+        <p>Chiudi più mandati con meno fatica. Plugin per preventivi, follow-up e gestione trattative.</p>
+      </div>
+      <div class="rep-card">
+        <div class="rep-num">REPARTO 03</div>
+        <h4>Assistenza Condomini</h4>
+        <p>Riduci le ore di assistenza ripetitiva. Plugin per verbali, comunicazioni, segnalazioni e fornitori.</p>
+      </div>
+      <div class="rep-card">
+        <div class="rep-num">REPARTO 04</div>
+        <h4>Amministrazione</h4>
+        <p>Recuperi tempo sulla parte tecnico-contabile. Plugin per morosità, riparti, scadenze, documentale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section class="funzionamento" id="funziona">
+  <div class="container">
+    <div class="section-label">Come funziona</div>
+    <h2 class="section-title">On demand. <em>Un contenuto a settimana</em> che si sblocca.</h2>
+
+    <div class="funz-grid">
+      <div class="funz-step">
+        <div class="step-num">01 — ENTRI</div>
+        <h4>Accedi all'area riservata</h4>
+        <p>Dopo l'acquisto, immediatamente. Dentro trovi i corsi AI, i replay e gli accessi alla community Amministratore Crescente.</p>
+      </div>
+      <div class="funz-step">
+        <div class="step-num">02 — IMPLEMENTI</div>
+        <h4>Un modulo a settimana</h4>
+        <p>Si sblocca un contenuto a settimana per la durata del percorso. Implementi i plugin reparto dopo reparto, senza sovraccarico.</p>
+      </div>
+      <div class="funz-step">
+        <div class="step-num">03 — CALIBRI</div>
+        <h4>Sessioni Q&A live e community</h4>
+        <p>Sessioni Q&A live per chiarire ogni dubbio. Community dedicata MasterClaude per confronto continuo con gli altri studi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testi">
+  <div class="container">
+    <div class="section-label">Le persone che lo stanno già facendo</div>
+    <h2 class="section-title">Non è teoria. <em>È quello che succede.</em></h2>
+    <p class="section-intro">Alcuni amministratori stanno già lavorando con l'ecosistema. Questo è quello che mi scrivono.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <blockquote>
+          Tempo di lavoro mio: 10 minuti. Tempo di lavoro di Claude: altri 10 minuti. Tempo che sarebbe servito per creare un file Excel del genere: due o tre giorni.
+        </blockquote>
+        <div class="who">
+          <div>
+            <div class="who-name">Marco Guerrieri</div>
+            <div class="who-context">Piani di rientro morosi · WhatsApp</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <blockquote>
+          Oggi ho sperimentato Cowork per rileggere tutti i verbali assembleari del 2026 e costruirmi un report dei flussi post-assembleari che ho direttamente importato in un CRM su Notion. Non so come, ma funziona.
+        </blockquote>
+        <div class="who">
+          <div>
+            <div class="who-name">Maurizio Battisti</div>
+            <div class="who-context">Verbali → CRM Notion · Community Facebook</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / VENDITA -->
+<section class="pricing" id="prezzi">
+  <div class="container">
+    <div class="section-label">Tre livelli</div>
+    <h2 class="section-title">Scegli <em>quanto in&nbsp;profondità</em> vuoi andare.</h2>
+    <p class="section-intro">Tre livelli per tre profili diversi. Stesso ecosistema AI, durata e accompagnamento diversi.</p>
+
+    <div class="pricing-promo-bar">
+      <div class="ppb-icon">!</div>
+      <div class="ppb-text">
+        <strong>Promo lancio attiva</strong> — risparmi €1.000 su ogni livello. I prezzi qui sotto sono già scontati.
+      </div>
+    </div>
+
+    <div class="price-grid">
+
+      <!-- LIVELLO 1 -->
+      <div class="price-card level-1">
+        <div class="price-name">Livello 01</div>
+        <h3>MasterClaude Automation</h3>
+        <div class="price-duration">4 settimane · On demand · 10 posti</div>
+
+        <div class="price-amounts">
+          <div class="price-promo">
+            <div class="price-amount"><span class="currency">€</span>697</div>
+            <div class="price-iva">+ IVA</div>
+          </div>
+          <div class="price-original"><span class="strike">€1.697</span><span class="price-saving">RISPARMI €1.000</span></div>
+        </div>
+
+        <div class="price-plan">€297 di acconto + 2 rate da €200</div>
+        <div class="price-plan-note">Tutti i prezzi + IVA</div>
+
+        <ul class="price-features">
+          <li class="highlight">Plugin AI di base sui 4 reparti</li>
+          <li>1 modulo a settimana per 4 settimane</li>
+          <li>Sessioni Q&A live</li>
+          <li>Area riservata con tutti i corsi AI</li>
+          <li>Community Amministratore Crescente</li>
+        </ul>
+
+        <a href="https://formulacrescente.kartra.com/checkout/d3103311473fd2e3b7b274a70488c03b" class="price-cta">Iscriviti adesso →</a>
+        <div class="price-acconto">Bloccchi il posto con €297 + IVA</div>
+      </div>
+
+      <!-- LIVELLO 2 -->
+      <div class="price-card level-2">
+        <div class="price-tag">Più scelto</div>
+        <div class="price-name">Livello 02</div>
+        <h3>MasterClaude Builder</h3>
+        <div class="price-duration">8 settimane · On demand · 10 posti</div>
+
+        <div class="price-amounts">
+          <div class="price-promo">
+            <div class="price-amount"><span class="currency">€</span>1.497</div>
+            <div class="price-iva">+ IVA</div>
+          </div>
+          <div class="price-original"><span class="strike">€2.497</span><span class="price-saving">RISPARMI €1.000</span></div>
+        </div>
+
+        <div class="price-plan">€497 di acconto + 3 rate da €333</div>
+        <div class="price-plan-note">Tutti i prezzi + IVA</div>
+
+        <ul class="price-features">
+          <li class="highlight">Tutto dell'Automation, e in più:</li>
+          <li>Plugin AI avanzati sui 4 reparti</li>
+          <li>Costruzione di plugin personalizzati</li>
+          <li>1 modulo a settimana per 8 settimane</li>
+          <li>Sessioni Q&A live dedicate</li>
+          <li>Gruppo premium MasterClaude</li>
+        </ul>
+
+        <a href="https://formulacrescente.kartra.com/checkout/6b58d23d5ca0020c910c4d92c2029b46" class="price-cta">Iscriviti adesso →</a>
+        <div class="price-acconto">Blocchi il posto con €497 + IVA</div>
+      </div>
+
+      <!-- LIVELLO 3 -->
+      <div class="price-card level-3">
+        <div class="price-tag">Solo 5 posti · Candidatura</div>
+        <div class="price-name">Livello 03</div>
+        <h3>Masterclass + MasterClaude</h3>
+        <div class="price-duration">12 settimane · Coach 1:1 + Paolo · 5 posti</div>
+
+        <div class="price-amounts">
+          <div class="price-promo">
+            <div class="price-amount"><span class="currency">€</span>3.997</div>
+            <div class="price-iva">+ IVA</div>
+          </div>
+          <div class="price-original"><span class="strike">€4.997</span><span class="price-saving">RISPARMI €1.000</span></div>
+        </div>
+
+        <div class="price-plan">1:1 con coach AC + AI in gruppo con Paolo Cesareo</div>
+        <div class="price-plan-note">Creatore del metodo AC · Tutti i prezzi + IVA</div>
+
+        <ul class="price-features">
+          <li class="highlight">Tutto del Builder, e in più:</li>
+          <li>Masterclass classica completa (4 pilastri)</li>
+          <li>Coach 1:1 settimanale per il percorso Masterclass</li>
+          <li>Group Coaching con Paolo Cesareo per montare i plugin AI</li>
+          <li>8 settimane di implementazione + 4 di calibrazione</li>
+          <li>5 posti totali · solo per candidatura</li>
+        </ul>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSduixA2fQzmTBtLZH5ATM18RQygx3g4ibpyH5Le-nrRVODegA/viewform" class="price-cta" target="_blank" rel="noopener">Candidati ora →</a>
+        <div class="price-acconto">Call gratuita di allineamento</div>
+      </div>
+
+    </div>
+
+    <!-- GARANZIA / RASSICURAZIONE -->
+    <div class="garanzia-block">
+      <div class="garanzia-icon">✓</div>
+      <div class="garanzia-text">
+        <h4>Accesso entro 2 ore dalla sottoscrizione</h4>
+        <p>Ricevi le credenziali dell'area riservata entro 2 ore dall'iscrizione. Il percorso inizia 24 ore dopo: trovi subito disponibili i primi contenuti, poi i moduli si sbloccano uno a settimana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container-narrow">
+    <div class="section-label">Domande</div>
+    <h2 class="section-title">Le cose che mi <em>chiedono&nbsp;sempre.</em></h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q">Cosa cambia tra i 3 livelli, in due righe? <span class="faq-toggle">+</span></button>
+        <div class="faq-a"><strong>Automation (4 settimane):</strong> impari ad automatizzare i compiti ripetitivi sui 4 reparti. <strong>Builder (8 settimane):</strong> oltre ad automatizzare, costruisci plugin personalizzati per il tuo studio. <strong>Masterclass + MasterClaude (12 settimane):</strong> hai un coach 1:1 e ricevi anche la Masterclass classica completa.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Devo aver fatto la Masterclass del 2019? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">No. I livelli 1 e 2 (Automation e Builder) sono autonomi e ti portano a costruire i plugin AI sui 4 reparti senza richiedere prerequisiti. Il livello 3 invece include la Masterclass classica completa — è pensato per chi vuole il metodo + i plugin in un unico percorso.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Come si svolge il percorso? Live o registrato? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">È on demand: dopo l'acquisto accedi all'area riservata, e ogni settimana si sblocca un nuovo modulo. Ti dai il tuo ritmo. Le sessioni Q&A live servono per fare domande dirette e calibrare. Il livello 3 in più ha un coach 1:1 dedicato.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Cosa sono i plugin AI? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">Strumenti operativi costruiti con Claude per i compiti reali dello studio: scrivere comunicazioni ai condomini, recuperare morosità, leggere e riassumere verbali, generare contenuti marketing, gestire follow-up vendita. Niente teoria — porti a casa strumenti che usi dal giorno dopo.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Posso pagare a rate? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">Sì. Automation: €297 di acconto + 2 rate da €200. Builder: €497 di acconto + 3 rate da €333. Livello 3 (Masterclass + MasterClaude): il piano pagamento viene definito nella call di candidatura. Tutti i prezzi + IVA.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Come funziona la candidatura al Livello 3? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">Il livello 3 ha solo 5 posti perché include il coaching 1:1 settimanale con uno dei coach AC sul percorso Masterclass classica, più la Group Coaching con Paolo Cesareo dove si montano i plugin AI personalizzati. Per accedere si compila un form di candidatura, poi facciamo una call insieme.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Quando inizia il percorso? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">Ricevi le credenziali dell'area riservata entro 2 ore dalla sottoscrizione. Il percorso vero e proprio inizia 24 ore dopo: i primi contenuti sono già disponibili, poi i moduli si sbloccano uno a settimana per tutta la durata del livello scelto.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">E se non posso essere live alle sessioni Q&A? <span class="faq-toggle">+</span></button>
+        <div class="faq-a">Tutte le sessioni Q&A sono disponibili in replay entro 24 ore nell'area riservata. L'esperienza live è il momento più ricco — ma se non puoi, recuperi.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container-narrow">
+    <h2>Il tuo studio. <em>A trazione AI.</em></h2>
+    <p class="sub">Scegli il livello giusto per te e parti adesso. Promo lancio attiva: €1.000 di sconto su ogni livello.</p>
+    <a href="#prezzi" class="cta-primary">
+      Scegli il tuo livello
+      <span class="arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    Amministratore Crescente · MasterClaude · <a href="mailto:info@amministratorecrescente.net">info@amministratorecrescente.net</a>
+  </div>
+</footer>
+
+<script>
+// FAQ ACCORDION
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// REVEAL ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('section').forEach(s => {
+  s.classList.add('reveal');
+  observer.observe(s);
+});
+</script>
+
+</body>
+</html>
